@@ -1,0 +1,77 @@
+# ---------- Site address ----------
+# If you rename the repository, change baseurl to match.
+url: "https://paulbmay.github.io"
+baseurl: "/may-lab-home"
+repository: PaulBMay/may-lab-home
+
+# ---------- Lab details ----------
+title: May Lab
+lang: en
+
+# One sentence. Used under the lab name and in search results.
+tagline: "Clear answers from imperfect data, and an honest measure of how sure we are."
+# 1-3 sentences for the home page. Markdown is fine.
+summary: >-
+  The May Lab solves real-world problems with mathematics, Bayesian inference, and scientific computing.
+  We build models that learn from noisy, incomplete, and indirect measurements, and we develop the
+  algorithms that make those models practical at scale.
+
+university: "South Dakota Mines"
+department: "Electrical Engineering & Computer Science"
+
+contact:
+  email: "paul.may@sdsmt.edu"   # shown publicly
+  address: ""      # e.g. "Room 123, Example Hall, City, State ZIP"
+  github: ""       # full URL, optional
+
+# Set to false to hide every "TODO" note on the site.
+show_todos: false
+
+# ---------- Navigation ----------
+nav:
+  - { title: Research,     url: /research/ }
+  - { title: Publications, url: /publications/ }
+  - { title: People,       url: /people/ }
+  - { title: News,         url: /news/ }
+  - { title: Join us,      url: /join/ }
+  - { title: Contact,      url: /contact/ }
+
+# ---------- Build settings (rarely need changing) ----------
+collections:
+  research:
+    output: true
+    permalink: /research/:name/
+
+defaults:
+  - scope: { path: "", type: research }
+    values: { layout: project }
+  - scope: { path: "", type: pages }
+    values: { layout: page }
+
+plugins:
+  - jekyll-scholar
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+scholar:
+  style: apa
+  locale: en
+  sort_by: year,month
+  order: descending
+  group_by: year
+  group_order: descending
+  source: ./_bibliography
+  bibliography: papers.bib
+  bibliography_template: bib
+  bibtex_filters: [latex, smallcaps, superscript]
+  replace_strings: true
+  details_link: ""
+  bibliography_group_tag: h3
+  query: "@*"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - bin/
+  - vendor/

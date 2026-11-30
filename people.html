@@ -1,0 +1,12 @@
+---
+title: People
+permalink: /people/
+---
+{% if site.data.people.current.size > 0 %}
+<ul class="people">{% for p in site.data.people.current %}{% include person.html person=p %}{% endfor %}</ul>
+{% else %}{% include todo.html text="Lab members (_data/people.yml)" %}{% endif %}
+{% if site.data.people.alumni.size > 0 %}
+<h2>Alumni</h2>
+<ul class="alumni">{% for p in site.data.people.alumni %}
+<li><strong>{{ p.name | escape }}</strong>, {{ p.role | escape }}{% if p.years %} ({{ p.years }}){% endif %}{% if p.now %}. Now: {{ p.now | escape }}{% endif %}</li>{% endfor %}</ul>
+{% endif %}

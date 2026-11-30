@@ -1,0 +1,8 @@
+---
+title: Contact
+permalink: /contact/
+---
+{% assign c = site.contact %}
+{% if c.email != "" %}<p>Email: <a href="mailto:{{ c.email }}">{{ c.email }}</a></p>{% else %}{% include todo.html text="Public contact email (_config.yml: contact)" %}{% endif %}
+{% if c.address != "" %}<address>{{ c.address | escape }}</address>{% else %}{% include todo.html text="Address (_config.yml: contact)" %}{% endif %}
+{% if c.github != "" %}<p><a href="{{ c.github }}">GitHub</a></p>{% endif %}

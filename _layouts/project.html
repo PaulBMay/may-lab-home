@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<p class="back"><a href="{{ '/research/' | relative_url }}">← All research</a></p>
+<article class="prose">
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.image %}<img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}">{% endif %}
+  {{ content }}
+  {% if page.collaborators %}<p><strong>Collaborators:</strong> {{ page.collaborators | escape }}</p>{% endif %}
+  {% if page.funding %}<p><strong>Funding:</strong> {{ page.funding | escape }}</p>{% endif %}
+</article>

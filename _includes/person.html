@@ -1,0 +1,21 @@
+{% assign p = include.person %}
+<li class="person">
+  {% if p.photo %}
+  <img class="avatar" src="{{ '/assets/img/people/' | append: p.photo | relative_url }}" alt="" width="96" height="96" loading="lazy">
+  {% else %}
+  {% assign words = p.name | split: " " %}
+  <span class="avatar initials" aria-hidden="true">{{ words.first | slice: 0 }}{% if words.size > 1 %}{{ words.last | slice: 0 }}{% endif %}</span>
+  {% endif %}
+  <div>
+    <h3>{{ p.name | escape }}</h3>
+    <p class="role">{{ p.role | escape }}</p>
+    {% if p.bio %}<div class="bio">{{ p.bio | markdownify }}</div>{% endif %}
+    <p class="links">
+      {% if p.website %}<a href="{{ p.website }}">Website</a>{% endif %}
+      {% if p.scholar %}<a href="{{ p.scholar }}">Scholar</a>{% endif %}
+      {% if p.orcid %}<a href="{{ p.orcid }}">ORCID</a>{% endif %}
+      {% if p.github %}<a href="{{ p.github }}">GitHub</a>{% endif %}
+      {% if p.email %}<a href="mailto:{{ p.email }}">Email</a>{% endif %}
+    </p>
+  </div>
+</li>

@@ -1,0 +1,10 @@
+{% assign areas = site.research | sort: "order" %}
+<ul class="areas">
+{% for r in areas %}
+  <li>
+    {% if r.image %}<img src="{{ r.image | relative_url }}" alt="{{ r.image_alt | escape }}" loading="lazy">{% endif %}
+    <h3><a href="{{ r.url | relative_url }}">{{ r.title | escape }}</a></h3>
+    <p>{{ r.summary | default: r.excerpt | strip_html | truncatewords: 45 }}</p>
+  </li>
+{% endfor %}
+</ul>

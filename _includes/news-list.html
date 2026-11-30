@@ -1,0 +1,6 @@
+{% assign items = site.data.news | sort: "date" | reverse %}
+<ol class="news">
+{% for n in items limit: include.limit %}
+  <li><time datetime="{{ n.date | date: '%Y-%m-%d' }}">{{ n.date | date: "%b %-d, %Y" }}</time><div>{{ n.text | markdownify }}</div></li>
+{% endfor %}
+</ol>

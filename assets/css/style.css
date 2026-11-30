@@ -1,0 +1,65 @@
+/* Change --accent to the lab or university color. */
+:root {
+  color-scheme: light dark;
+  --bg: #fbfbf9; --fg: #1d2524; --muted: #586462; --line: #dde2df;
+  --accent: #1f5f5b; --card: #ffffff; --todo-bg: #fff3cd; --todo-fg: #664d03;
+  --serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #141918; --fg: #e6ebe9; --muted: #9eaba8; --line: #2d3735;
+    --accent: #7cc7bf; --card: #1b2221; --todo-bg: #3d3413; --todo-fg: #ffe08a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 1.0625rem/1.6 var(--sans); min-height: 100vh; display: flex; flex-direction: column; }
+.wrap { width: 100%; max-width: 62rem; margin-inline: auto; padding-inline: 1.25rem; }
+main { flex: 1; padding-block: 2.5rem 4rem; }
+a { color: var(--accent); text-underline-offset: .15em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 2.75rem); margin: 0 0 1.25rem; }
+h2 { font-size: 1.5rem; margin: 3rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+h3 { font-size: 1.15rem; margin: 0 0 .25rem; }
+img { max-width: 100%; height: auto; }
+ul, ol { padding: 0; }
+.prose { max-width: 42rem; }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--card); padding: .5rem 1rem; z-index: 1; }
+
+.site-header { border-bottom: 1px solid var(--line); background: var(--card); }
+.site-header .wrap { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: baseline; justify-content: space-between; padding-block: 1rem; }
+.brand { font: 700 1.3rem var(--serif); color: var(--fg); text-decoration: none; }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; font-size: .97rem; }
+nav a { color: var(--muted); text-decoration: none; padding-block: .25rem; display: inline-block; }
+nav a:hover { color: var(--accent); }
+nav a[aria-current] { color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+.site-footer .wrap { padding-block: 1.25rem; display: flex; flex-wrap: wrap; gap: 0 2rem; justify-content: space-between; }
+.site-footer p { margin: .25rem 0; }
+
+.hero { padding-block: 1.5rem 0; }
+.hero h1 { font-size: clamp(2.5rem, 8vw, 4rem); margin-bottom: .5rem; }
+.tagline { font: 1.35rem/1.4 var(--serif); margin: 0 0 .5rem; max-width: 40rem; }
+.affil, .role, .back { color: var(--muted); margin: 0 0 1rem; }
+.areas, .people { list-style: none; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+.areas li { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem; }
+.areas p { margin: 0; color: var(--muted); }
+.person { display: flex; gap: 1rem; align-items: flex-start; }
+.person .role { margin: 0; }
+.person .bio p { margin: .4rem 0; font-size: .97rem; }
+.avatar { flex: 0 0 auto; width: 6rem; height: 6rem; border-radius: 50%; object-fit: cover; }
+.initials { display: grid; place-items: center; background: var(--accent); color: var(--bg); font: 1.75rem var(--serif); }
+.links { margin: .3rem 0 0; font-size: .92rem; }
+.links a { margin-right: .75rem; }
+.alumni { padding-left: 1.2rem; }
+.news { list-style: none; margin: 0; }
+.news li { display: grid; grid-template-columns: 8rem 1fr; gap: 0 1rem; padding-block: .6rem; border-bottom: 1px solid var(--line); }
+.news p { margin: 0; }
+.news time { color: var(--muted); font-size: .95rem; }
+h3.bibliography { margin: 1.75rem 0 .75rem; color: var(--muted); }
+ol.bibliography { list-style: none; margin: 0; }
+.bibliography li { margin-bottom: 1rem; max-width: 48rem; overflow-wrap: anywhere; }
+.bibliography .links { display: block; }
+address { font-style: normal; }
+.todo { background: var(--todo-bg); color: var(--todo-fg); padding: .5rem .8rem; border-radius: 4px; font-size: .95rem; max-width: 42rem; }
+@media (max-width: 34rem) { .news li { grid-template-columns: 1fr; } }

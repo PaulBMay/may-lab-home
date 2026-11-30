@@ -1,0 +1,31 @@
+# One entry per person. Only `name` and `role` are required.
+# Photos go in assets/img/people/ ; without one, the site shows initials.
+# Only list people who have agreed to be on a public page.
+#
+# current:
+#   - name: Full Name
+#     role: Principal Investigator
+#     bio: One or two sentences.
+#     photo: full-name.jpg
+#     website: https://example.org
+#     scholar: https://scholar.google.com/citations?user=XXXX
+#     orcid: https://orcid.org/0000-0000-0000-0000
+#     github: https://github.com/username
+#     email: name@university.edu
+#
+# alumni:
+#   - name: Full Name
+#     role: MS student
+#     years: 2022-2024
+#     now: Data scientist, Example Org
+
+current:
+  - name: Paul May
+    role: Principal Investigator
+  - name: David Cortes
+    role: PhD Student
+    bio: >-
+      Works on Bayesian inverse problems, currently the probabilistic inference of
+      vertical profiles from lidar waveforms.
+
+alumni: []

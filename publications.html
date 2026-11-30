@@ -1,0 +1,19 @@
+---
+title: Publications
+permalink: /publications/
+---
+{% capture n_pubs %}{% bibliography_count %}{% endcapture %}
+{% assign n_pubs = n_pubs | strip | plus: 0 %}
+{% if n_pubs > 0 %}
+<h2>Journal articles</h2>
+{% bibliography --query @*[kind=journal] %}
+{% capture n %}{% bibliography_count --query @*[kind=preprint] %}{% endcapture %}{% assign n = n | strip | plus: 0 %}
+{% if n > 0 %}<h2>Preprints</h2>
+{% bibliography --query @*[kind=preprint] --group_by none %}{% endif %}
+{% capture n %}{% bibliography_count --query @*[kind=dataset] %}{% endcapture %}{% assign n = n | strip | plus: 0 %}
+{% if n > 0 %}<h2>Datasets</h2>
+{% bibliography --query @*[kind=dataset] --group_by none %}{% endif %}
+{% capture n %}{% bibliography_count --query @*[kind=abstract] %}{% endcapture %}{% assign n = n | strip | plus: 0 %}
+{% if n > 0 %}<h2>Conference abstracts</h2>
+{% bibliography --query @*[kind=abstract] --group_by none %}{% endif %}
+{% else %}{% include todo.html text="Publications (BibTeX entries in _bibliography/papers.bib)" %}{% endif %}

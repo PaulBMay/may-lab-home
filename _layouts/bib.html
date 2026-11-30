@@ -1,0 +1,6 @@
+<div class="ref">{{ reference | replace: "&amp; others", "et al." | replace: ", et al..", ", et al." | replace: "ArXiv preprint", "arXiv preprint" }}
+<span class="links">
+{% if entry.doi %}<a href="https://doi.org/{{ entry.doi }}">DOI</a>{% endif %}
+{% if entry.pdf %}<a href="{{ entry.pdf }}">PDF</a>{% endif %}
+{% if entry.code %}<a href="{{ entry.code }}">Code</a>{% endif %}
+</span></div>

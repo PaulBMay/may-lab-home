@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Preview the site at http://localhost:4000/may-lab-home/ (needs podman).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+exec podman run --rm -it --security-opt label=disable -p 127.0.0.1:4000:4000 \
+  -v "$PWD":/site -v may-lab-gems:/usr/local/bundle -w /site docker.io/library/ruby:3.3 \
+  bash -c "bundle check >/dev/null || bundle install; exec bundle exec jekyll serve --host 0.0.0.0"

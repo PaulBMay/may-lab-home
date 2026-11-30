@@ -1,0 +1,33 @@
+---
+layout: default
+title: Home
+---
+{% capture n_selected %}{% bibliography_count --query @*[selected=true] %}{% endcapture %}
+{% assign n_selected = n_selected | strip | plus: 0 %}
+<section class="hero">
+  <h1>{{ site.title | escape }}</h1>
+  {% if site.tagline != "" %}<p class="tagline">{{ site.tagline | escape }}</p>{% else %}{% include todo.html text="One-sentence tagline (_config.yml: tagline)" %}{% endif %}
+  {% if site.university != "" %}<p class="affil">{% if site.department != "" %}{{ site.department | escape }}, {% endif %}{{ site.university | escape }}</p>{% else %}{% include todo.html text="University and department (_config.yml)" %}{% endif %}
+  {% if site.summary != "" %}<div class="prose">{{ site.summary | markdownify }}</div>{% else %}{% include todo.html text="1-3 sentences on what the lab does (_config.yml: summary)" %}{% endif %}
+</section>
+
+<section>
+  <h2>Research</h2>
+  {% if site.research.size > 0 %}{% include research-list.html %}{% else %}{% include todo.html text="Research areas (one file each in _research/)" %}{% endif %}
+</section>
+
+{% if site.data.news.size > 0 %}
+<section>
+  <h2>News</h2>
+  {% include news-list.html limit=4 %}
+  <p><a href="{{ '/news/' | relative_url }}">All news →</a></p>
+</section>
+{% endif %}
+
+{% if n_selected > 0 %}
+<section>
+  <h2>Selected publications</h2>
+  {% bibliography --query @*[selected=true] --group_by none %}
+  <p><a href="{{ '/publications/' | relative_url }}">All publications →</a></p>
+</section>
+{% endif %}
